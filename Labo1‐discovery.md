@@ -154,3 +154,10 @@ il faut mettre tout par défaut sauf
 - network : desactiver le firewall et ajouter le meme tag vlan qu'on a déclarer précédament dans notre firewall
 
 nous avons maintenant une machine debian qui est lancer .
+
+## Membres du groupe :
+
+    DIALLO Alhssanesanée (Mumu) 
+    ARENS Benjamin (Toruke)
+    MAYALA-LUNEKO Loyde (Loyde07)
+    BOUZIANI Rajae (RajaeBou)
