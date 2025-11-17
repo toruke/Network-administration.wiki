@@ -1,9 +1,9 @@
 # LABO-1
 
-on commance par se connecter au site sur le réseau de l'école via cette adresse : https://hyp-01.lab.ephec-ti.be
-on a déjà modifier le mot de passe qui était Test1234! pour un autre en groupe
-![[Screenshot From 2025-09-29 15-46-34.png]]
+On commence par se connecter au site sur le réseau de l'école via cette adresse : https://hyp-01.lab.ephec-ti.be
+On a déjà modifier le mot de passe qui était Test1234! pour un autre en groupe
 
+![Screenshot From 2025-09-29 15-46-34.png]
 dans le cours ont nous demande de lancer la machine fwns2401:
 
 ![[Screenshot From 2025-09-29 15-46-48.png]]
