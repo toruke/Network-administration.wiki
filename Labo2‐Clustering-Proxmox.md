@@ -121,3 +121,12 @@ puis editer Do not use any media :
 <img width="auto" height="auto" alt="Screenshot From 2025-11-20 03-20-40" src="https://github.com/user-attachments/assets/021874db-71c7-48cb-8b4a-8e3774ef8263" />
 
 puis vous pouvez migrer facilement.
+
+---
+
+## Membres du groupe :
+
+   - DIALLO Alhssanesanée (Mumu) 
+   - ARENS Benjamin (Toruke)
+   - MAYALA-LUNEKO Loyde (Loyde07)
+   - BOUZIANI Rajae (RajaeBou)
