@@ -253,6 +253,10 @@ Cette section documente les obstacles techniques rencontrés lors de la mise en 
 
 * **Symptôme** : Lors de la préparation de la machine **SRV-AD-02**, une erreur **"Sorry, your PC name can't be changed"** apparaissait via l'interface moderne de Windows.
 
+<img width="871" height="435" alt="Capture d&#39;écran 2025-12-24 113548" src="https://github.com/user-attachments/assets/28846caa-40a2-45a2-8ada-13c632d91097" />
+
+>Erreur généré lors de la tentative de renommage windows>systeme renommer ce pc.
+
 * **Cause** : Problème de permissions ou de connectivité momentanée avec le contrôleur de domaine principal via l'application Paramètres.
 
 * **Solution** : Utilisation de la méthode héritée via l'exécutable `sysdm.cpl` (Propriétés Système classiques) et vérification que le DNS pointait bien vers **SRV-AD-01 ALLUME**.
@@ -261,6 +265,10 @@ Cette section documente les obstacles techniques rencontrés lors de la mise en 
 
 * **Symptôme** : Lors de la création du domaine `child.ad.group24...`, l'assistant renvoyait l'erreur **"Encountered an error contacting domain... The user name or password is incorrect"**, même avec le mot de passe juste.
 
+<img width="857" height="712" alt="Capture d&#39;écran 2025-12-24 135938" src="https://github.com/user-attachments/assets/8acb6b11-6e02-4b1b-a3d8-9148564bb0ef" />
+
+> Échec de l'authentification avec le format NetBIOS court.
+
 * **Cause** : L'utilisation du format court (NetBIOS) pour le nom d'utilisateur (ex: **AD\Administrator**) a posé un problème de résolution de nom ou d'ambiguïté pour le nouveau serveur hors-domaine.
 
 * **Solution** : Utilisation du format **UPN** (User Principal Name) complet : `**Administrator@ad.group24.ephec.be**` . Cela a permis une identification précise du compte administrateur de la forêt.
@@ -268,6 +276,10 @@ Cette section documente les obstacles techniques rencontrés lors de la mise en 
 ### 5.3. Impossible d'ajouter un membre d'un autre domaine (Group Scope)
 
 * **Symptôme** : Sur le serveur racine (**SRV-AD-02**), lors de la tentative d'ajout de l'utilisateur UserTest3 (du domaine enfant) dans un groupe, le domaine enfant n'apparaissait pas dans la liste des "Locations" (Emplacements).
+
+<img width="1057" height="521" alt="Capture d&#39;écran 2025-12-24 145304" src="https://github.com/user-attachments/assets/c8313a24-e6e6-419f-ab96-acf91d7cd06d" />
+
+> groupe créer en global ne trouvant pas son sous domaine child
 
 * **Cause** : Le groupe créé initialement était de type **Global**. Or, un Groupe Global ne peut contenir que des membres de son propre domaine.
 
