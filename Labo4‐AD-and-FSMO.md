@@ -255,7 +255,7 @@ Cette section documente les obstacles techniques rencontrés lors de la mise en 
 
 <img width="871" height="435" alt="Capture d&#39;écran 2025-12-24 113548" src="https://github.com/user-attachments/assets/28846caa-40a2-45a2-8ada-13c632d91097" />
 
->Erreur généré lors de la tentative de renommage windows>systeme renommer ce pc.
+> Erreur généré lors de la tentative de renommage windows>systeme renommer ce pc.
 
 * **Cause** : Problème de permissions ou de connectivité momentanée avec le contrôleur de domaine principal via l'application Paramètres.
 
