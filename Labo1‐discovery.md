@@ -14,6 +14,8 @@ pour l'adresse mac elle se trouve dans Hardware et c'est :
 
 <img width="auto" height="auto" alt="Pasted image 20251012130320" src="https://github.com/user-attachments/assets/d440193a-de1e-4545-896f-71cccdb81cf1" />
 
+---
+
 ## installation pfsense :
 maintenant il faut aller configurer un firewall ont va donc installer pfsence sur la machine fwns2401 ont va dans la console et ont vois ceci :
 
@@ -44,6 +46,8 @@ ATTENTION !!! ne pas activer le dhcp
 <img width="auto" height="auto" alt="Pasted image 20251012162506" src="https://github.com/user-attachments/assets/0b88c1b3-2e1d-4c63-8f87-0cfec5f8975b" />
 
 Give ip 172.31.80.2GID/24 to your LAN interface
+
+---
 
 ## configuration des vlan : 
 
@@ -89,6 +93,8 @@ maintenant on va dans OPT2 qui et apparus
 
 <img width="auto" height="auto" alt="Pasted image 20251023115610" src="https://github.com/user-attachments/assets/ee312b3e-846e-4faf-8b9e-c18d0e429f53" />
 
+---
+
 ## modifier les règles de firewall : 
 
 Firewall > Rules > OPT2 cliquer sur Add :
@@ -103,6 +109,8 @@ Firewall > Rules > OPT2 cliquer sur Add :
 
 <img width="auto" height="auto" alt="Pasted image 20251023134114" src="https://github.com/user-attachments/assets/d36cb2cc-c433-4f5b-a947-25029cf3063c" />
 
+---
+
 ## configuration de dhcp :
 
 Services > DHCP Server > OPT2
@@ -113,6 +121,8 @@ Services > DHCP Server > OPT2
 - sauvegarder et appliquer.
 
 <img width="auto" height="auto" alt="Pasted image 20251111171212" src="https://github.com/user-attachments/assets/824b7c8b-164f-4ca3-88c4-3a2199718cd8" />
+
+---
 
 ## réseaux dans proxmox
 
@@ -183,6 +193,8 @@ maintenant nous avons un nouveau vlan :
 on peux vérifier sur notre proxmox ve:
 
 <img width="auto" height="auto" alt="Pasted image 20251023161338" src="https://github.com/user-attachments/assets/021f666e-e58d-40e4-a34f-df4dad39fbaa" />
+
+---
 
 ## crée une vm
 
