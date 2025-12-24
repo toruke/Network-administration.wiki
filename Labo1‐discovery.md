@@ -19,6 +19,7 @@ pour l'adresse mac elle se trouve dans Hardware et c'est :
 </details>
 
 ---
+
 ## installation pfsense :
 
 <details>
@@ -105,6 +106,7 @@ maintenant on va dans OPT2 qui et apparus
 <img width="auto" height="auto" alt="Pasted image 20251023115610" src="https://github.com/user-attachments/assets/ee312b3e-846e-4faf-8b9e-c18d0e429f53" />
 
 </details>
+
 ---
 
 ## modifier les règles de firewall : 
