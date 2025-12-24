@@ -230,6 +230,36 @@ We proceeded to transfer the **RID**, **PDC**, and **Infrastructure** roles to t
     *   **Monitoring:** Monitor the time service (NTP) and AD replication to quickly detect PDC failure.
 
 ---
+
+## 5. Troubleshooting and Problem Resolution
+
+This section documents the technical obstacles encountered during the setup of the infrastructure and the solutions applied.
+
+### 5.1. Unable to Rename the Server via Settings
+
+*   **Symptom:** While preparing the **SRV-AD-02** machine, an error **"Sorry, your PC name can't be changed"** appeared via Windows' modern Settings interface.
+
+*   **Cause:** Permission issues or temporary connectivity problems with the primary domain controller via the Settings app.
+
+*   **Solution:** Use of the legacy method via the `sysdm.cpl` executable (classic System Properties) and verification that DNS was correctly pointing to **SRV-AD-01 (ON)**.
+
+### 5.2. Failure to Promote the Child Domain (Authentication)
+
+*   **Symptom:** During the creation of the `child.ad.group24...` domain, the wizard returned the error **"Encountered an error contacting domain... The user name or password is incorrect"**, even with the correct password.
+
+*   **Cause:** Using the short (NetBIOS) format for the username (e.g., **AD\Administrator**) caused a name resolution problem or ambiguity for the new out-of-domain server.
+
+*   **Solution:** Use of the complete **UPN** (User Principal Name) format: `**Administrator@ad.group24.ephec.be**`. This allowed for precise identification of the forest administrator account.
+
+### 5.3. Unable to Add a Member from Another Domain (Group Scope)
+
+*   **Symptom:** On the root server (**SRV-AD-02**), when attempting to add user UserTest3 (from the child domain) to a group, the child domain did not appear in the "Locations" list.
+
+*   **Cause:** The group initially created was of type **Global**. However, a Global Group can only contain members from its own domain.
+
+*   **Solution:** Deletion of the group and creation of a new group with **Domain Local** scope. This type of group allows the inclusion of security principals from any domain in the forest.
+
+---
 ## Group Members : 
 
    - DIALLO Alhssanesanée (Hassan-Mumu) 
