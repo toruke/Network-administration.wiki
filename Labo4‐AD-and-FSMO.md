@@ -244,6 +244,36 @@ Nous avons procédé au transfert des rôles **RID**, **PDC** et **Infrastructur
 * **Surveillance :** Monitorer le service de temps (NTP) et la réplication AD pour détecter la panne du PDC rapidement.
 
 ---
+
+
+## 5. Dépannage et Résolution de Problèmes(Troubleshooting)
+
+Cette section documente les obstacles techniques rencontrés lors de la mise en place de l'infrastructure et les solutions appliquées.
+### 5.1. Impossible de renommer le serveur via les Paramètres
+
+* **Symptôme** : Lors de la préparation de la machine **SRV-AD-02**, une erreur **"Sorry, your PC name can't be changed"** apparaissait via l'interface moderne de Windows.
+
+* **Cause** : Problème de permissions ou de connectivité momentanée avec le contrôleur de domaine principal via l'application Paramètres.
+
+* **Solution** : Utilisation de la méthode héritée via l'exécutable `sysdm.cpl` (Propriétés Système classiques) et vérification que le DNS pointait bien vers **SRV-AD-01 ALLUME**.
+
+### 5.2. Échec de la promotion du Domaine Enfant (Authentification)
+
+* **Symptôme** : Lors de la création du domaine `child.ad.group24...`, l'assistant renvoyait l'erreur **"Encountered an error contacting domain... The user name or password is incorrect"**, même avec le mot de passe juste.
+
+* **Cause** : L'utilisation du format court (NetBIOS) pour le nom d'utilisateur (ex: **AD\Administrator**) a posé un problème de résolution de nom ou d'ambiguïté pour le nouveau serveur hors-domaine.
+
+* **Solution** : Utilisation du format **UPN** (User Principal Name) complet : `**Administrator@ad.group24.ephec.be**` . Cela a permis une identification précise du compte administrateur de la forêt.
+
+### 5.3. Impossible d'ajouter un membre d'un autre domaine (Group Scope)
+
+* **Symptôme** : Sur le serveur racine (**SRV-AD-02**), lors de la tentative d'ajout de l'utilisateur UserTest3 (du domaine enfant) dans un groupe, le domaine enfant n'apparaissait pas dans la liste des "Locations" (Emplacements).
+
+* **Cause** : Le groupe créé initialement était de type **Global**. Or, un Groupe Global ne peut contenir que des membres de son propre domaine.
+
+* **Solution** : Suppression du groupe et création d'un nouveau groupe avec l'étendue **Domaine Local** (Domain Local). Ce type de groupe permet d'inclure des principaux de sécurité provenant de n'importe quel domaine de la forêt.
+
+ 
 ## Membres du groupe :
 
    - DIALLO Alhssanesanée (Hassan-Mumu) 
