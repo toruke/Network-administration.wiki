@@ -1,5 +1,7 @@
 # LABO-1
-
+## introduction
+<details>
+<summary>Cliquez pour afficher/masquer le contenu</summary>
 On commence par se connecter au site sur le réseau de l'école via cette adresse : https://hyp-01.lab.ephec-ti.be
 
 On a déjà modifier le mot de passe qui était Test1234! pour un autre en groupe
@@ -14,9 +16,14 @@ pour l'adresse mac elle se trouve dans Hardware et c'est :
 
 <img width="auto" height="auto" alt="Pasted image 20251012130320" src="https://github.com/user-attachments/assets/d440193a-de1e-4545-896f-71cccdb81cf1" />
 
----
+</details>
 
+---
 ## installation pfsense :
+
+<details>
+<summary>Cliquez pour afficher/masquer le contenu</summary>
+
 maintenant il faut aller configurer un firewall ont va donc installer pfsence sur la machine fwns2401 ont va dans la console et ont vois ceci :
 
 <img width="auto" height="auto" alt="Pasted image 20251012130839" src="https://github.com/user-attachments/assets/7b090de4-efbc-4fec-8deb-1f3cec3035a7" />
@@ -46,10 +53,14 @@ ATTENTION !!! ne pas activer le dhcp
 <img width="auto" height="auto" alt="Pasted image 20251012162506" src="https://github.com/user-attachments/assets/0b88c1b3-2e1d-4c63-8f87-0cfec5f8975b" />
 
 Give ip 172.31.80.2GID/24 to your LAN interface
+</details>
 
 ---
 
 ## configuration des vlan : 
+
+<details>
+<summary>Cliquez pour afficher/masquer le contenu</summary>
 
 puis aller sur l'adresse donnée qui est :
 - ``193.190.65.82:33895``
@@ -93,10 +104,13 @@ maintenant on va dans OPT2 qui et apparus
 
 <img width="auto" height="auto" alt="Pasted image 20251023115610" src="https://github.com/user-attachments/assets/ee312b3e-846e-4faf-8b9e-c18d0e429f53" />
 
+</details>
 ---
 
 ## modifier les règles de firewall : 
 
+<details>
+<summary>Cliquez pour afficher/masquer le contenu</summary>
 Firewall > Rules > OPT2 cliquer sur Add :
   - Action: `Pass` 
   - Interface: `OPT2` 
@@ -109,10 +123,14 @@ Firewall > Rules > OPT2 cliquer sur Add :
 
 <img width="auto" height="auto" alt="Pasted image 20251023134114" src="https://github.com/user-attachments/assets/d36cb2cc-c433-4f5b-a947-25029cf3063c" />
 
+</details>
+
 ---
 
 ## configuration de dhcp :
 
+<details>
+<summary>Cliquez pour afficher/masquer le contenu</summary>
 Services > DHCP Server > OPT2
 
 - activer `enable dhcp server on OPT2 interface` 
@@ -122,10 +140,14 @@ Services > DHCP Server > OPT2
 
 <img width="auto" height="auto" alt="Pasted image 20251111171212" src="https://github.com/user-attachments/assets/824b7c8b-164f-4ca3-88c4-3a2199718cd8" />
 
+</details>
+
 ---
 
 ## réseaux dans proxmox
 
+<details>
+<summary>Cliquez pour afficher/masquer le contenu</summary>
 maintenant nous allons sur la machine hyps2401 pour configurer l'hyperviseur nous installon proxmox la partie la plus important c'est les adresses ips : 
 
 - ip de l'hyperviseur c'est : 172.31.80.24
@@ -194,10 +216,14 @@ on peux vérifier sur notre proxmox ve:
 
 <img width="auto" height="auto" alt="Pasted image 20251023161338" src="https://github.com/user-attachments/assets/021f666e-e58d-40e4-a34f-df4dad39fbaa" />
 
+</details>
+
 ---
 
 ## crée une vm
 
+<details>
+<summary>Cliquez pour afficher/masquer le contenu</summary>
 <img width="auto" height="auto" alt="Pasted image 20251023162129" src="https://github.com/user-attachments/assets/6febd884-9599-41a7-8845-fffda90b5d0c" />
 
 maintenant nous allons crée une vm via a l'image que nous avons précédament installer 
@@ -211,6 +237,9 @@ il faut mettre tout par défaut sauf
 
 nous avons maintenant une machine debian qui est lancer .
 
+</details>
+
+---
 
 ## Membres du groupe :
 
