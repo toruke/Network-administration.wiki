@@ -1,1 +1,252 @@
-start
+# Rapport Labo 4 : Active Directory & Rôles FSMO
+
+## 1. Introduction et Architecture
+
+### Objectif
+
+L'objectif de ce laboratoire est de comprendre et manipuler les rôles **FSMO** (Flexible Single Master Operations). Dans une architecture Active Directory, bien que la plupart des opérations soient "Multi-Maîtres" (réalisables sur n'importe quel serveur), 5 tâches critiques sont confiées à des serveurs uniques pour éviter les conflits. Nous allons simuler des pannes sur ces serveurs maîtres pour observer les impacts .
+
+### État de l'Infrastructure
+
+Pour réaliser ces tests, l'infrastructure a été étendue avec un second contrôleur de domaine (redondance) et un domaine enfant (simulation multi-domaines) .
+
+* **SRV-AD-01 :** Contrôleur Racine (Détenteur initial des 5 rôles FSMO).
+* **SRV-AD-02 :** Contrôleur Secondaire (Utilisé pour tester les opérations quand le 01 est éteint).
+* **SRV-AD-CHILD :** Contrôleur du domaine enfant `child.ad.group24...` (Pour le test Infrastructure Master).
+
+---
+
+## 2. Tests de Résilience : Rôles de Forêt
+
+Ces rôles sont uniques pour toute la forêt Active Directory.
+
+### 2.1. Le Maître de Schéma (Schema Master)
+
+**Rôle :** Il est le seul autorisé à modifier la structure de la base de données AD (ajout de classes ou d'attributs, ex: pour installer Exchange).
+
+* **Scénario de panne :** Le serveur maître (`SRV-AD-01`) est éteint.
+
+* **Test réalisé :** Tentative de création d'un nouvel attribut dans le schéma via l'outil `ADSI Edit` depuis le serveur secondaire (`SRV-AD-02`).
+
+<img width="582" height="408" alt="Capture d&#39;écran 2025-12-24 122021" src="https://github.com/user-attachments/assets/8945e95f-729b-4ca0-943b-eeafc04aa446" />
+
+> Processus de création d'un nouvel attribut dans le schéma via la console ADSI Edit.
+
+<img width="291" height="205" alt="Capture d&#39;écran 2025-12-24 122129" src="https://github.com/user-attachments/assets/e339e9b2-e1ef-4b38-905f-ffa99d1125ba" />
+<img width="293" height="204" alt="Capture d&#39;écran 2025-12-24 122139" src="https://github.com/user-attachments/assets/5a0d0fa5-964d-45e7-b8ee-403db5f55fcd" />
+<img width="292" height="203" alt="Capture d&#39;écran 2025-12-24 122159" src="https://github.com/user-attachments/assets/b67f2228-de38-478a-98d2-e9e366d7bae7" />
+<img width="292" height="204" alt="Capture d&#39;écran 2025-12-24 122218" src="https://github.com/user-attachments/assets/d2d17e99-cc18-4173-878b-c47f2736c279" />
+<img width="293" height="205" alt="Capture d&#39;écran 2025-12-24 122239" src="https://github.com/user-attachments/assets/80c8c476-4274-4d50-9b97-b4c83ed5692a" />
+<img width="291" height="204" alt="Capture d&#39;écran 2025-12-24 122300" src="https://github.com/user-attachments/assets/e53126a8-ea07-4747-a7b3-82f9eb84a37f" />
+<img width="290" height="204" alt="Capture d&#39;écran 2025-12-24 122321" src="https://github.com/user-attachments/assets/964ea41a-7078-404b-b799-4018ec7955b3" />
+
+> Configuration des paramètres (Common-Name, Syntax, OID) avant la validation
+
+**Observation :**
+L'opération échoue avec un code d'erreur, indiquant que le serveur ne peut pas contacter le maître pour valider l'écriture.
+
+<img width="579" height="407" alt="Capture d&#39;écran 2025-12-24 122344" src="https://github.com/user-attachments/assets/19eb62fa-5192-4754-b44f-7b6286def6ae" />
+
+
+> Échec de l'opération d'écriture dans le schéma (Erreur 0x57). Le serveur secondaire ne peut pas contacter le Maître de Schéma (SRV-AD-01 étant éteint), l'architecture est donc verrouillée en lecture seule
+
+**Réponse aux questions :**
+
+* **Que voit-on ?** Une erreur bloquante empêchant la création de l'objet.
+
+
+* **Pourquoi ?** Pour garantir l'intégrité de la structure de l'annuaire, le schéma est verrouillé en "Lecture Seule" tant que le Maître de Schéma n'est pas disponible.
+
+
+---
+
+### 2.2. Le Maître d'Attribution des Noms (Domain Naming Master)
+
+**Rôle :** Il contrôle l'ajout et la suppression de domaines dans la forêt, ainsi que l'ajout de relations d'approbation.
+
+* **Scénario de panne :** Le serveur maître (`SRV-AD-01`) est éteint.
+
+
+* **Test réalisé :** Ouverture de la console "Domaines et approbations Active Directory" pour tenter des modifications structurelles.
+
+<img width="585" height="405" alt="Capture d&#39;écran 2025-12-24 122945" src="https://github.com/user-attachments/assets/fcdaef44-d1d0-4e1e-b95a-79386b4bce52" />
+
+> Tentative d'ajout d'un suffixe UPN. Bien que l'interface permette parfois la saisie locale, la validation globale au niveau de la forêt est compromise sans le Maître de Nommage.
+
+<img width="588" height="404" alt="Capture d&#39;écran 2025-12-24 123154" src="https://github.com/user-attachments/assets/6ce5c7de-a2dd-4d34-94ea-25c394cd05f6" />
+
+> La modification du niveau fonctionnel du domaine (Raise Functional Level) requiert impérativement le PDC et le Maître de Nommage pour coordonner le changement sur tous les contrôleurs.
+
+#### **Observation :**
+Dès l'ouverture de l'outil, un message d'avertissement apparaît signalant que le Contrôleur de Domaine Principal (PDC) et les maîtres d'infrastructure ne sont pas joignables.
+
+<img width="785" height="499" alt="Capture d&#39;écran 2025-12-24 122711" src="https://github.com/user-attachments/assets/c6cc2eeb-591a-4e2b-82ea-e71d293ace63" />
+
+> *Avertissement indiquant l'impossibilité de contacter le PDC et de modifier les informations de confiance.*
+
+#### **Réponse aux questions :**
+
+* **Que voit-on ?** L'outil prévient immédiatement que les modifications seront limitées ou impossibles.
+
+* **Pourquoi cela échoue ?** L'ajout d'un domaine est une opération critique qui nécessite une validation unique pour éviter les doublons de noms dans la forêt. Sans le maître, l'architecture est figée.
+
+---
+
+## 3. Tests de Résilience : Rôles de Domaine
+
+Ces rôles sont uniques au sein de chaque domaine (ici `ad.group24...`).
+
+### 3.1. Le Maître RID (RID Master)
+
+**Rôle :** Il distribue des blocs d'identifiants de sécurité (Pools RID) aux autres contrôleurs de domaine pour qu'ils puissent créer de nouveaux objets (utilisateurs, ordinateurs) avec un SID unique .
+
+* **Scénario de panne :** Le serveur maître (`SRV-AD-01`) est éteint.
+* **Test réalisé :** Création de plusieurs utilisateurs (`UserTest1`, `UserTest2`) sur le serveur secondaire (`SRV-AD-02`).
+
+<img width="1020" height="724" alt="Capture d&#39;écran 2025-12-24 124122" src="https://github.com/user-attachments/assets/6832f7f7-d408-4e93-96ce-ac993a8956e3" />
+
+> Les utilisateurs UserTest1 et UserTest2 ont été créés avec succès malgré la panne du serveur principal. Cela s'explique par le pool de RID (identifiants) stocké localement sur le serveur secondaire.
+
+**Observation :**
+La création des utilisateurs fonctionne parfaitement et est immédiate, aucune erreur n'est apparue.
+
+> **[Insérer ici ton image : image_63b2e3.png]**
+> *Légende : Les utilisateurs UserTest1 et UserTest2 ont été créés avec succès malgré la panne du maître.*
+
+**Réponse aux questions :**
+
+* **Que voit-on ?** La création d'objets continue de fonctionner.
+* **Pourquoi cela ne plante pas ?** Le RID Master ne délivre pas les IDs un par un. Il alloue des blocs entiers (environ 500 RIDs) à l'avance. Tant que le serveur secondaire possède des RIDs en stock dans son "Pool local", il est autonome. La panne ne deviendrait critique qu'après l'épuisement de ce stock.
+
+---
+
+### 3.2. L'Émulateur PDC (PDC Emulator)
+
+**Rôle :** C'est le rôle le plus sollicité. Il agit comme "Serveur de Temps" (Time Server) de référence pour tout le réseau et gère en priorité les changements de mots de passe et les verrouillages de comptes .
+
+* **Scénario de panne :** Le serveur maître (`SRV-AD-01`) est éteint.
+* **Test réalisé :**
+1. Tentative de synchronisation de l'horloge via la commande `w32tm /resync`.
+2. Changement d'un mot de passe utilisateur.
+
+<img width="1021" height="689" alt="Capture d&#39;écran 2025-12-24 124604" src="https://github.com/user-attachments/assets/fec95374-6c70-4e74-8aa8-62db33fb2eeb" />
+
+> Le changement de mot de passe a réussi, confirmant que le serveur secondaire peut traiter la demande localement, bien que la propagation prioritaire (gérée par le PDC) soit absente.
+
+<img width="784" height="145" alt="Capture d&#39;écran 2025-12-24 124734" src="https://github.com/user-attachments/assets/19a0719b-7a26-446e-bfd0-83c09b30e180" />
+
+> La commande w32tm /resync échoue car aucune source de temps n'est disponible. Le PDC, qui sert d'horloge de référence pour le domaine ("Grand Maître de temps"), est inaccessible.
+
+
+**Observation :**
+La synchronisation de temps échoue totalement avec le message "No time data was available". Le changement de mot de passe fonctionne, mais avec une latence perceptible.
+
+**Réponse aux questions :**
+
+* **Impact :** Sans PDC, les horloges des machines vont progressivement se désynchroniser (dérive), ce qui peut casser l'authentification Kerberos (qui tolère max 5 min d'écart).
+* **Mots de passe :** Si un utilisateur change son mot de passe sur un site distant, l'information ne remonte pas immédiatement au centre. Si l'utilisateur tente de se connecter ailleurs juste après, il risque un refus d'accès ("Mot de passe incorrect") car le serveur local ne peut pas interroger le PDC pour vérifier si un changement récent a eu lieu.
+
+---
+
+### 3.3. Le Maître d'Infrastructure (Infrastructure Master)
+
+**Rôle :** Il est responsable de la mise à jour des références d'objets ("Fantômes") lorsqu'ils proviennent d'un autre domaine (ex: un utilisateur du domaine Enfant membre d'un groupe du domaine Racine) .
+
+* **Scénario de panne :** Le serveur maître (`SRV-AD-01`) est éteint.
+* **Mise en situation :**
+1. Création d'un domaine enfant dans SRV-AD-CHILD (`child.ad.group24...`).
+
+<img width="517" height="386" alt="Capture d&#39;écran 2025-12-24 142012" src="https://github.com/user-attachments/assets/ed62fa29-45a8-4fba-a3ac-cdcaad934fb7" />
+<img width="861" height="539" alt="Capture d&#39;écran 2025-12-24 142557" src="https://github.com/user-attachments/assets/3f234118-b2e5-438e-b95c-f28935f363ed" />
+
+
+> Déploiement du nouveau domaine enfant `child.ad.group24.ephec.be` en utilisant les crédentials complets de l'administrateur de la forêt.
+
+#### 2. Ajout de l'utilisateur `UserTest3` (du domaine enfant) dans un groupe du domaine racine sur `SRV-AD-02`.
+
+<img width="550" height="346" alt="Capture d&#39;écran 2025-12-24 145625" src="https://github.com/user-attachments/assets/09a56a30-6ca8-473f-9c88-30ab65320af0" />
+
+> Création du groupe Groupe_Infra_Local en **domaine local** pour qu'il puisse accéder au sous domaine **child**
+
+<img width="627" height="344" alt="Capture d&#39;écran 2025-12-24 145714" src="https://github.com/user-attachments/assets/244d78fb-07b1-4c9b-99a2-7be498f63d1b" />
+
+> dans members > Add > locations trouver le sous domaine **child**
+
+<img width="598" height="346" alt="Capture d&#39;écran 2025-12-24 145834" src="https://github.com/user-attachments/assets/316a68f7-2390-4d7b-9258-198237de6711" />
+
+> Ajouter le User tantot créer "UserTest3 dans le groupe qu'on vient de créer"
+
+<img width="550" height="344" alt="Capture d&#39;écran 2025-12-24 145914" src="https://github.com/user-attachments/assets/7155a5c3-738d-41e8-b518-a8c3c4fb7c0c" />
+
+> Et voilà on a alors fait le liens inter-domaine entre child et le domaine parent
+
+#### 3. Coupure du maître.
+
+> consiste simplement à chutdown la machine SRV-AD-01
+
+#### 4. Renommage de l'utilisateur en `UserTest3_MODIF` dans le domaine enfant.
+
+<img width="562" height="359" alt="Capture d&#39;écran 2025-12-24 150211" src="https://github.com/user-attachments/assets/9ead5843-7f71-49b4-96f6-c273a06289b4" />
+
+> Modification du nom de l'utilisateur (UserTest3 -> UserTest3_MODIF) sur le contrôleur enfant, pendant que le Maître d'Infrastructure du domaine racine est éteint.
+
+* **Test réalisé :** Vérification du nom du membre dans le groupe sur le serveur racine.
+
+**Observation :**
+Le nom de l'utilisateur ne se met pas à jour dans le groupe du domaine racine (il reste à l'ancien nom). En tentant d'ouvrir les propriétés du membre, une erreur survient car le lien est rompu.
+
+<img width="580" height="345" alt="Capture d&#39;écran 2025-12-24 150429" src="https://github.com/user-attachments/assets/df24fcfc-9956-443f-ac06-e5c18b171f0a" />
+
+> En cliquant sur l'objet fantôme, une erreur 'Directory object not found' apparaît. Sans le Maître d'Infrastructure, le lien entre l'objet du domaine racine et l'objet réel du domaine enfant est rompu."
+
+**Réponse aux questions :**
+
+* **Que voit-on ?** Une incohérence des données entre les domaines.
+* **Pourquoi ?** Le serveur racine ne sait pas "traduire" le changement d'identité effectué dans le sous-domaine car le traducteur (Infrastructure Master) est absent.
+
+---
+
+## 4. Basculement des Rôles (Failover) et Conclusion
+
+Pour restaurer une situation saine ou effectuer une maintenance, il est nécessaire de déplacer les rôles vers un contrôleur sain .
+
+### 4.1. Transfert de Rôles
+
+Nous avons procédé au transfert des rôles **RID**, **PDC** et **Infrastructure** vers le serveur secondaire `SRV-AD-02`.
+
+* **Procédure :** Console "Utilisateurs et ordinateurs Active Directory" > Clic droit sur le domaine > Maîtres d'opérations > Bouton "Change".
+
+<img width="511" height="355" alt="Capture d&#39;écran 2025-12-24 151909" src="https://github.com/user-attachments/assets/6978601a-44cb-470b-bc07-364b19df6262" />
+<img width="507" height="356" alt="Capture d&#39;écran 2025-12-24 152213" src="https://github.com/user-attachments/assets/6e1155b7-e842-4198-b4dc-f84c7aa11c53" />
+
+> Procédure de transfert volontaire des rôles (Maintenance). Déplacement des rôles RID, PDC et Infrastructure depuis le serveur 01 vers le serveur 02.
+
+
+* **Résultat :** `SRV-AD-02` est devenu le nouveau maître opérationnel pour le domaine.
+
+<img width="753" height="427" alt="Capture d&#39;écran 2025-12-24 152641" src="https://github.com/user-attachments/assets/bf7c9670-ae7b-44ab-9bb3-17a2ee35d75f" />
+
+> Validation finale : La commande `netdom query fsmo` confirme la nouvelle répartition des rôles. SRV-AD-01 conserve la gestion de la Forêt (Schema, Naming), tandis que SRV-AD-02 gère désormais les opérations du Domaine (RID, PDC, Infra).
+
+### 4.2. Stratégies de Résilience (Réponse aux questions finales)
+
+1. Impacts des pannes:
+
+* *PDC/RID :* Impact opérationnel fort (temps, mots de passe, création d'objets à long terme).
+* *Schema/Naming :* Impact faible au quotidien (bloque uniquement les modifications d'architecture).
+* *Infrastructure :* Impact moyen (incohérences inter-domaines).
+
+2. Stratégies d'atténuation:
+
+
+* **Redondance :** Toujours avoir au moins 2 Contrôleurs de Domaine.
+* **Répartition :** Ne pas mettre tous les rôles sur le même serveur (ex: séparer les rôles Forêt et Domaine comme fait à la fin du labo).
+* **Surveillance :** Monitorer le service de temps (NTP) et la réplication AD pour détecter la panne du PDC rapidement.
+
+---
+## Membres du groupe :
+
+   - DIALLO Alhssanesanée (Hassan-Mumu) 
+   - ARENS Benjamin (Toruke)
+   - MAYALA-LUNEKO Loyde (Loyde07)
+   - BOUZIANI Rajae (RajaeBou)
