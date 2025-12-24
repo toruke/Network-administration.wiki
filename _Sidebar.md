@@ -7,7 +7,7 @@
 ### 🔬 Laboratoires
 
 #### Labo 1 - Découverte
-* [#### Labo 1 - Découverte](Labo1-discovery)
+* [Labo 1 - Discovery](Labo1-discovery)
 
 #### Labo 2 - Infrastructure
 * [Labo 2 : Clustering Proxmox](Labo2-Clustering-Proxmox)
