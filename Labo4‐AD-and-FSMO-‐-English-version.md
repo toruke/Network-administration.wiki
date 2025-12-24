@@ -239,6 +239,11 @@ This section documents the technical obstacles encountered during the setup of t
 
 *   **Symptom:** While preparing the **SRV-AD-02** machine, an error **"Sorry, your PC name can't be changed"** appeared via Windows' modern Settings interface.
 
+<img width="871" height="435" alt="Capture d&#39;écran 2025-12-24 113548" src="https://github.com/user-attachments/assets/28846caa-40a2-45a2-8ada-13c632d91097" />
+
+> Error generated during the Windows rename attempt via Settings > System > Rename this PC.
+
+
 *   **Cause:** Permission issues or temporary connectivity problems with the primary domain controller via the Settings app.
 
 *   **Solution:** Use of the legacy method via the `sysdm.cpl` executable (classic System Properties) and verification that DNS was correctly pointing to **SRV-AD-01 (ON)**.
@@ -247,6 +252,10 @@ This section documents the technical obstacles encountered during the setup of t
 
 *   **Symptom:** During the creation of the `child.ad.group24...` domain, the wizard returned the error **"Encountered an error contacting domain... The user name or password is incorrect"**, even with the correct password.
 
+<img width="857" height="712" alt="Capture d&#39;écran 2025-12-24 135938" src="https://github.com/user-attachments/assets/8acb6b11-6e02-4b1b-a3d8-9148564bb0ef" />
+
+> Authentication failure using the short NetBIOS format.
+
 *   **Cause:** Using the short (NetBIOS) format for the username (e.g., **AD\Administrator**) caused a name resolution problem or ambiguity for the new out-of-domain server.
 
 *   **Solution:** Use of the complete **UPN** (User Principal Name) format: `**Administrator@ad.group24.ephec.be**`. This allowed for precise identification of the forest administrator account.
@@ -254,6 +263,11 @@ This section documents the technical obstacles encountered during the setup of t
 ### 5.3. Unable to Add a Member from Another Domain (Group Scope)
 
 *   **Symptom:** On the root server (**SRV-AD-02**), when attempting to add user UserTest3 (from the child domain) to a group, the child domain did not appear in the "Locations" list.
+
+
+<img width="1057" height="521" alt="Capture d&#39;écran 2025-12-24 145304" src="https://github.com/user-attachments/assets/c8313a24-e6e6-419f-ab96-acf91d7cd06d" />
+
+> Group created as Global cannot find its child subdomain.
 
 *   **Cause:** The group initially created was of type **Global**. However, a Global Group can only contain members from its own domain.
 
