@@ -321,3 +321,151 @@ Chaque type d'équipement a ainsi été intégré avec sa propre méthode, mais 
 
 > Tableau de bord opérationnel affichant le trafic réseau en temps réel.
 
+
+# 2 synthèse sur les concept lié à SNMP
+
+## MIB et OID 
+
+### a. L'OID (Object Identifier) : L'adresse GPS
+
+L'OID est une suite de chiffres séparés par des points (ex: `1.3.6.1.4.1...`).
+
+* **L'analogie à comprendre :** j'magine une  bibliothèque. Chaque livre a une cote unique. L'OID, c'est cette cote.
+* **La structure :** C'est une hiérarchie (un arbre).
+* `1` (ISO)
+* `.3` (Org)
+* `.6` (DoD)
+* `.1` (Internet)
+* ... jusqu'à arriver à la feuille de l'arbre qui est la donnée précise (ex: "Température CPU").
+
+
+* **Dans le Labo :** Quand LibreNMS interroge pfSense, il n'envoie pas la question "Quelle est ta charge CPU ?". Il envoie "Donne-moi la valeur de `.1.3.6.1.4.1.12325.1.1.2.1.1`".
+
+### b. La MIB (Management Information Base) : Le Dictionnaire
+
+La MIB est la base de données ou un fichier texte.
+
+* **Le rôle :** C'est le traducteur. Sans MIB, l'humain ne voit que des suites de chiffres incompréhensibles. La MIB dit : "Attention, l'OID `1.3.6...` correspond au texte 'Utilisation Mémoire'".
+
+il y en a 2 types : 
+
+* **Standard vs Propriétaire :**
+* *Standard (RFC1213) :* Tout le monde les a (ex: Trafic réseau, Uptime). C'est pour ça que mes serveurs Windows et Linux affichent tous les deux le trafic réseau sans réglage spécial.
+* *Propriétaire (Vendor specific) :* Cisco, HP ou Microsoft créent leurs propres branches dans l'arbre pour leurs fonctionnalités uniques.
+
+
+* **Dans le Labo :** LibreNMS contient des milliers de fichiers MIB. Quand j'ai ajouté "Windows Server", LibreNMS a chargé les MIBs Microsoft pour savoir comment lire les données spécifiques à Windows.
+
+### c. SNMP (Le transporteur)
+
+C'est le protocole qui fait circuler ces infos.
+
+* **Get :** Le serveur demande une info précise (LibreNMS demande à pfSense).
+* **Walk :** Le serveur demande "Donne-moi tout ce que tu as dans cette branche de l'arbre" (c'est ce qui se passe lors de la découverte/Discovery).
+* **Trap :** L'équipement crie "Alerte !" sans qu'on lui ait rien demandé (Push).
+
+## community et l'authentification
+
+### Qu'est-ce qu'une "Community String" SNMP ?
+
+La Community String est un "**"Mot de passe partagé"**" ou un **"Identifiant utilisateur"**.
+
+**1. Le concept de base**
+Quand LibreNMS (le Manager) envoie une question à ton pfSense (l'Agent) du type *"Combien de trafic passe sur le port WAN ?"*, il doit prouver qu'il a le droit de poser la question.
+Il inclut donc ce mot de passe (la Community String) dans sa requête.
+
+* Si le pfSense voit que le mot de passe est bon (ex: "public"), il répond.
+* Si le mot de passe est mauvais, il ignore silencieusement la requête.
+
+**2. Les types d'accès (RO vs RW)**
+On distingue deux types de droits associés à cette chaîne :
+
+* **Read-Only (RO) :** C'est ce que nous avons utilisé. Cela permet de *lire* les statistiques (CPU, RAM, Trafic) mais pas de modifier la configuration de l'équipement. C'est le standard pour le monitoring.
+* **Read-Write (RW) :** Cela permettrait à LibreNMS de *modifier* la configuration du routeur (ex: éteindre une interface). C'est très dangereux et rarement utilisé en sécurité moderne.
+
+**3. Le problème de "Public"**
+"public" est la chaîne par défaut sur presque tous les équipements du monde. C'est l'équivalent de laisser le mot de passe "admin" ou "1234".
+C'est pour ça que sur Windows, j'ai configurer la sécurité pour n'accepter que l'IP du serveur LibreNMS. Comme le mot de passe "public" est connu de tous, n'importe qui d'autre sur le réseau aurait pu interroger ton serveur.
+
+**4. La faille de sécurité (Clear Text)**
+
+La Community String circule **en clair** sur le réseau.
+Si un pirate lance un logiciel comme Wireshark sur le réseau, il peut voir passer le mot "public" dans les paquets et s'en servir pour cartographier tout le réseau. C'est pour cela que SNMPv3 a été inventé (pour chiffrer cette information).
+
+## Les bénéfices d'SNMPv3
+
+
+Dans ce laboratoire, nous avons délibérément utilisé la version **SNMPv2c**. Bien que cette version ait apporté des améliorations majeures en termes de performances par rapport à la v1 (notamment grâce à la commande `GetBulkRequest` qui permet de récupérer de grands volumes de données en une seule transaction), elle conserve une faille de sécurité critique inhérente à sa conception.
+
+**1. Les limites de la version 2c (Utilisée dans le Lab)**
+La sécurité de SNMPv2c repose exclusivement sur la "Community String" (ex: `public`). Comme observé lors de l'analyse théorique, cette chaîne agit comme un mot de passe qui circule **en clair (Plain Text)** sur le réseau.
+Cette vulnérabilité expose l'infrastructure à deux risques majeurs :
+
+* **Sniffing :** Un attaquant peut lire les données de monitoring et cartographier le réseau.
+* **Spoofing :** Une fois la communauté interceptée, un attaquant peut interroger les équipements à notre place, voire modifier leur configuration si la communauté est en mode écriture (Read-Write).
+
+**2. Les bénéfices apportés par SNMPv3**
+Pour répondre aux exigences de sécurité des réseaux modernes, SNMPv3 introduit le modèle de sécurité basé sur l'utilisateur (USM - User-based Security Model). Ses bénéfices reposent sur trois piliers (souvent résumés par le niveau de sécurité `AuthPriv`) :
+
+* **Authentification (Authentication) :**
+Contrairement à la communauté partagée de la v2c, la v3 vérifie l'identité de l'émetteur via un couple Nom d'utilisateur / Mot de passe. Des algorithmes de hachage (MD5 ou SHA) assurent que le mot de passe ne circule jamais en clair.
+* **Confidentialité (Privacy/Encryption) :**
+C'est l'apport majeur de la v3. Le contenu des paquets (Payload) est chiffré à l'aide d'algorithmes robustes (DES, 3DES ou AES). Même en cas de capture de trafic, les données restent inintelligibles pour un tiers.
+* **Intégrité et Anti-Rejeu (EngineID) :**
+Le protocole garantit que le message n'a pas été altéré durant le transit et utilise des mécanismes (EngineID et Timestamps) pour empêcher qu'un attaquant ne capture un paquet valide pour le renvoyer plus tard afin de tromper le système.
+
+Si SNMPv2c reste pertinent pour des réseaux locaux isolés et sécurisés (LAN) en raison de sa simplicité de mise en œuvre et de sa faible consommation CPU, **SNMPv3** est impératif dès que le monitoring traverse des réseaux non sûrs (WAN, Internet) ou pour des environnements exigeant une conformité de sécurité stricte (Zero Trust).
+
+## SNMP Traps
+
+Dans notre configuration LibreNMS, nous avons mis en place un mécanisme de **Polling** (scrutation) : le serveur interroge les agents à intervalles réguliers (toutes les 5 minutes via le Cron) pour récupérer des métriques. Bien que robuste, cette méthode présente une latence : une panne survenant entre deux cycles de polling ne sera détectée qu'au cycle suivant.
+
+C'est ici qu'interviennent les **SNMP Traps**.
+
+**1. Définition et Fonctionnement**
+Contrairement au Polling où l'initiative vient du serveur (mode "Pull"), un Trap est un message non sollicité envoyé par l'agent vers le serveur (mode "Push").
+Lorsqu'un événement spécifique survient sur l'équipement (ex: rupture d'un lien fibre optique, surchauffe CPU, redémarrage inopiné), l'agent génère immédiatement un paquet SNMP vers le serveur de supervision (généralement sur le port UDP 162).
+
+**2. Avantages et Inconvénients**
+
+* **Instantanéité :** C'est le bénéfice majeur. L'administrateur est alerté à la seconde où l'incident se produit, sans attendre les 5 minutes du prochain scan.
+* **Fiabilité (UDP) :** Les Traps étant envoyés en UDP, l'agent n'a aucune garantie que le serveur a bien reçu le message. Si le réseau est saturé au moment de la panne, l'alerte peut être perdue ("Fire and Forget").
+
+**3. Application dans le Laboratoire**
+Lors de la configuration du service SNMP sur le pare-feu **pfSense**, nous avons noté la présence de l'option *"Enable SNMP Traps"*. Activer cette option aurait permis au pare-feu d'envoyer proactivement des alertes de sécurité (tentatives d'intrusion) ou d'état (failover d'interface) à LibreNMS, complétant ainsi les graphiques de trafic obtenus par polling.
+
+---
+
+## Bibliographie:
+
+Ces liens consitituent les sources utilisé pour comprendre les conceptes demandés et/ou utilisés durant ce labo5
+
+- [SNMP installation](https://docs.librenms.org/Installation/Install-LibreNMS/)
+- [SNMP configuration](https://docs.librenms.org/Support/SNMP-Configuration-Examples/)
+- [SNMP concept](https://www.paessler.com/it-explained/snmp)
+- [OID et MIB](https://www.paessler.com/it-explained/snmp-mibs-and-oids-an-overview)
+- [Community et authentification](https://www.paessler.com/fr/it-explained/what-is-an-snmp-community-string)
+- [les avantages d'SNMPv3](https://www.auvik.com/franklyit/blog/difference-between-snmp-v2-v3/)
+- [SNMP Trap](https://www.solarwinds.com/resources/it-glossary/snmp-traps)
+
+---
+
+### Memtions IA
+
+Pour la réalisation de ce Labo l'utilisation de l'IA à été solicité. Il est facile de suivre les instruction de la docuementation il suffit de lire, copier les commandes, les coller sur le terminal et attendre.. Et ensuite ça ne fonctionne pas comme prévue. Par chance LibreNms forunit des commandes de trouble shoot pour savoir là où ça coince et il est facile après de vérifier ce qu'il manque. Par contre là où c'est plus compliqué c'est quand il faut aller lire des logs, devoir lire des centaines de lignes et aller chercher là où c'est écrit **Fail**, c'est un peu chiant.. 
+
+- Alors j'utilise l'IA dans ces cas là. Copier coller les logs les entré dans une IA et lui demande de trouver l'erreure, de la lire et de lui demander ce qu'il faut faire (ce qui est souvent écrit juste en dessous de l'erreure).
+
+- L'IA à également été utilisé pour la correction orthographique de ce wiki. On sait effectivement écrire mais la solution IA pour la correction est bien plus rapide. Ce que j'aurais pu faire aussi c'est écrire dans word, il est équipé d'un correcteur orthographique intégré mais..ça m'aurait demandé du temps en plus..
+
+- Pour comprendre certains concepte je lui ai également demandé de me simplifié les explications, souvent utilisé au début du labo. On ne comprend qu'en faisant des erreures, du drill et de la pratique.
+
+
+---
+
+## Membres du groupe :
+
+   - DIALLO Alhssanesanée (Hassan-Mumu) 
+   - ARENS Benjamin (Toruke)
+   - MAYALA-LUNEKO Loyde (Loyde07)
+   - BOUZIANI Rajae (RajaeBou)
