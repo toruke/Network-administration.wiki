@@ -21,7 +21,7 @@
 * [Labo 4 : AD and FSMO (EN)](Labo4-AD-and-FSMO-English-version)
 
 #### Labo 5 - Monitoring
-* [Labo 5 : SNMP](Labo5-NSMP)
+* [Labo 5 : SNMP (FR)](Labo5-NSMP)
 
 ---
 
