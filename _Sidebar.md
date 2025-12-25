@@ -22,6 +22,7 @@
 
 #### Labo 5 - Monitoring
 * [Labo 5 : SNMP (FR)](Labo5-NSMP)
+* [Labo 5 : SNMP (EN)](Labo5‐NSMP-English-Version)
 
 ---
 
