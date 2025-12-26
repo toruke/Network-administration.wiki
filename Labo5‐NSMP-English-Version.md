@@ -244,12 +244,6 @@ sudo -u librenms /opt/librenms/validate.php
 
 ---
 
-Perfect! These screenshots are exactly what's needed for the "Configuration" part. They prove that you not only added the device but also secured the configuration (by restricting IPs on Windows, for example).
-
-Here is the **Complete and Final Part 3**, with your new images inserted in the right places and adapted captions.
-
----
-
 ## 3. Integrating devices into monitoring
 
 The LibreNMS server is ready, but the most interesting part remains: configuring the devices to accept monitoring requests. Each system has its own method, sometimes simple, sometimes a bit technical.
