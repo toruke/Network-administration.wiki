@@ -1,4 +1,12 @@
 # LABO-1
+
+## Shéma de l'infrastructure Réseau
+
+<img width="1091" height="759" alt="image" src="https://github.com/user-attachments/assets/3e85e9b4-5111-44b0-be59-ff8bb699504e" />
+
+
+
+
 ## introduction
 <details>
 <summary>Cliquez pour afficher/masquer le contenu</summary>
