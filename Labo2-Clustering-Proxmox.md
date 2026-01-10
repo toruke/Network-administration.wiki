@@ -7,8 +7,8 @@ puis modifier les repos proxmox qui sont de base en entreprise et les modifiers 
 
 ### En ligne de command  :
 
-- chercher dans /etc/apt/source.list.d/ 
-- rename pve-enterprise.sources en pve-enterprise.sources.bk (pour ne plus l'utiliser)
+- chercher dans /etc/apt/sources.list.d/ 
+- rename pve-enterprise.sources en pve-enterprise.sources.bak (pour ne plus l'utiliser)
 - crée un fichier proxmox.sources avec ces lignes :
   
 ````
