@@ -40,11 +40,26 @@ https://www.linuxtricks.fr/wiki/proxmox-activer-les-mises-a-jour-sans-abonnement
 *chaque interface des hyperviseurs:*
 
 **hyps2401 :** 
+
 <img width="auto" height="auto" alt="Pasted image 20251110145926" src="https://github.com/user-attachments/assets/65219287-c882-4ac8-a322-90f9cde21881" />
+
+| Interface (CLI) | Adresse MAC           | Pont Linux (Proxmox) | Usage / Rôle                    |
+|-----------------|-----------------------|----------------------|---------------------------------|
+| ens18           | bc:24:11:f4:58:65    | vmbr0               | Management (MGM)               |
+| ens19           | bc:24:11:c5:3d:6e    | vmnets              | Réseau des VMs (Service)       |
+| ens20           | bc:24:11:1c:b2:fa    | migration            | Réseau de migration            |
+| ens21           | bc:24:11:a8:2d:72    | san                  | Réseau de stockage (iSCSI)     |
 
 **hyps2402 :** 
 
 <img width="auto" height="auto" alt="Screenshot From 2025-11-10 14-59-07" src="https://github.com/user-attachments/assets/e76c51e3-ae20-4e6c-a833-448e3b1f7b70" />
+
+| Interface (CLI) | Adresse MAC           | Pont Linux (Proxmox) | Usage / Rôle                    |
+|-----------------|-----------------------|----------------------|---------------------------------|
+| ens18           | bc:24:11:56:ca:9e    | vmbr0               | Management (MGM)               |
+| ens19           | bc:24:11:11:1a:c1    | vmnets              | Réseau des VMs (Service)       |
+| ens20           | bc:24:11:8e:b6:43    | migration            | Réseau de migration            |
+| ens21           | bc:24:11:0f:29:6c    | san                  | Réseau de stockage (iSCSI)     |
 
 ---
 
