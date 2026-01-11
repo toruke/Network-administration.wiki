@@ -153,13 +153,14 @@ Pour que le client trouve le domaine, il doit interroger le bon serveur DNS.
 <summary>Details</summary>
 Les GPO permettent d'appliquer des configurations de masse de manière centralisée.
 
+<img width="auto" height="auto" alt="image" src="https://github.com/user-attachments/assets/5413955c-baf7-4748-8472-820a9f04eb4d" />
+<img width="auto" height="auto" alt="image" src="https://github.com/user-attachments/assets/e949b7d0-7916-4e30-93ac-455f1ffc62ae" />
+
 ### 7.1. Configuration NTP (Temps)
 
 * **Objectif :** Le protocole d'authentification Kerberos ne tolère pas plus de 5 minutes de décalage.
 * **GPO :** `Computer Configuration > ... > Windows Time Service`. Le client se synchronise sur le DC (PDC Emulator).
 
-<img width="auto" height="auto" alt="image" src="https://github.com/user-attachments/assets/5413955c-baf7-4748-8472-820a9f04eb4d" />
-<img width="auto" height="auto" alt="image" src="https://github.com/user-attachments/assets/e949b7d0-7916-4e30-93ac-455f1ffc62ae" />
 <img width="auto" height="auto" alt="image" src="https://github.com/user-attachments/assets/48dbb2f7-8a0d-4a49-a97d-186ee195a7a6" />
 
 allez dans Policies -> Administrative Templates: .... -> System -> Windows Time Service -> Time Providers 
