@@ -177,6 +177,8 @@ double click sur Configure Windows NTP Client
 2. Vérifie que **Password must meet complexity requirements** est sur **Enabled**.
 3. (Optionnel) Tu peux ajuster **Minimum password length** si tu veux.
 
+<img width="auto" height="auto" alt="image" src="https://github.com/user-attachments/assets/b9eb28a6-2f0a-4df2-8b23-c4fa6105452f" />
+
 ### 7.3. Autoriser le RDP pour les étudiants 
 C'est l'étape la plus importante. Par défaut, seuls les Admins ont le droit au RDP. On va forcer l'ajout du groupe "Students" dans le groupe local "Remote Desktop Users" des PC.
 
