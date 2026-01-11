@@ -253,7 +253,10 @@ Nous avons maintenant une machine Debian qui est lancée.
 
 **Membres du groupe**
 
-DIALLO Alhssane Sanée (Mumu)
+DIALLO Alhssanesanée (Mumu)
+
 ARENS Benjamin (Toruke)
+
 MAYALA-LUNEKO Loyde (loyde07)
+
 BOUZIANI Rajae (RajaeBou)
