@@ -45,7 +45,7 @@ Ces rôles sont uniques pour toute la forêt Active Directory.
 **Observation :**
 L'opération échoue avec un code d'erreur, indiquant que le serveur ne peut pas contacter le maître pour valider l'écriture.
 
-<img width="579" height="407" alt="Capture d&#39;écran 2025-12-24 122344" src="https://github.com/user-attachments/assets/19eb62fa-5192-4754-b44f-7b6286def6ae" />
+<img width="925" height="524" alt="image" src="https://github.com/user-attachments/assets/dfede03f-8a69-4168-9437-146cf9aeac56" />
 
 
 > Échec de l'opération d'écriture dans le schéma (Erreur 0x57). Le serveur secondaire ne peut pas contacter le Maître de Schéma (SRV-AD-01 étant éteint), l'architecture est donc verrouillée en lecture seule
@@ -55,12 +55,14 @@ L'opération échoue avec un code d'erreur, indiquant que le serveur ne peut pas
 * **Que voit-on ?** Une erreur bloquante empêchant la création de l'objet.
 
 
-* **Pourquoi ?** Pour garantir l'intégrité de la structure de l'annuaire, le schéma est verrouillé en "Lecture Seule" tant que le Maître de Schéma n'est pas disponible.
-
+* **Pourquoi ?** ADSI Edit s'est connecté au DC disponible (probablement SRV-AD-02 puisque l'autre est éteint).
+                 SRV-AD-02 a reçu une demande de création, mais il a réalisé qu'il n'était pas le maître du schéma. Au lieu de simplement dire "Non", il a renvoyé une "référence" (referral) vers le serveur qu'il pense être le vrai maître (le SRV-AD-01 éteint). Comme ce serveur est injoignable, l'opération échoue avec ce code d'erreur car ADSI Edit ne trouve personne au bout de la référence pour valider l'écriture.
 
 ---
 
-### 2.2. Le Maître d'Attribution des Noms (Domain Naming Master)
+### 2.2 Le Maître d'Attribution des Noms (Domain Naming Master)
+
+#### 2.2.1
 
 **Rôle :** Il contrôle l'ajout et la suppression de domaines dans la forêt, ainsi que l'ajout de relations d'approbation.
 
@@ -77,18 +79,77 @@ L'opération échoue avec un code d'erreur, indiquant que le serveur ne peut pas
 
 > La modification du niveau fonctionnel du domaine (Raise Functional Level) requiert impérativement le PDC et le Maître de Nommage pour coordonner le changement sur tous les contrôleurs.
 
-#### **Observation :**
+**Observation :**
 Dès l'ouverture de l'outil, un message d'avertissement apparaît signalant que le Contrôleur de Domaine Principal (PDC) et les maîtres d'infrastructure ne sont pas joignables.
 
 <img width="785" height="499" alt="Capture d&#39;écran 2025-12-24 122711" src="https://github.com/user-attachments/assets/c6cc2eeb-591a-4e2b-82ea-e71d293ace63" />
 
 > *Avertissement indiquant l'impossibilité de contacter le PDC et de modifier les informations de confiance.*
 
-#### **Réponse aux questions :**
+**Réponse aux questions :**
 
 * **Que voit-on ?** L'outil prévient immédiatement que les modifications seront limitées ou impossibles.
 
 * **Pourquoi cela échoue ?** L'ajout d'un domaine est une opération critique qui nécessite une validation unique pour éviter les doublons de noms dans la forêt. Sans le maître, l'architecture est figée.
+
+#### 2.2.2 Test de suppression d'un domaine enfant sans Maître de Nommage
+
+**Objectif :** Vérifier l'impossibilité de retirer proprement un domaine de la forêt si le Maître d'Attribution des Noms est hors ligne.
+
+* **Scénario de panne :** Le contrôleur de domaine racine `SRV-AD-01` (détenteur des rôles FSMO de la forêt) est volontairement éteint sur l'hyperviseur Proxmox.
+* **Test réalisé :** Tentative de rétrogradation (demotion) du contrôleur de domaine `SRV-AD-CHILD` pour supprimer le sous-domaine `child.ad.group24.ephec.be`.
+
+**Étapes de la manipulation :**
+
+**1. État initial de l'infrastructure**
+On observe sur l'interface Proxmox que la VM **102 (SRV-AD-01)** est éteinte, tandis que la VM **104 (SRV-AD-CHILD)** est active.
+
+!
+
+**2. Lancement de la rétrogradation et premier blocage**
+Lors du lancement de l'assistant de configuration des services AD DS, le système signale immédiatement qu'aucun autre contrôleur de domaine n'a pu être contacté.
+
+<img width="1043" height="763" alt="Capture d&#39;écran 2026-01-11 191129" src="https://github.com/user-attachments/assets/f36cf599-998d-4b9c-9ee8-c1b315ba3ce9" />
+
+> **Note cruciale :** Pour que le test soit probant, la case **"Force the removal of this domain controller"** n'est **pas** cochée, afin de tenter une sortie "propre" qui nécessite l'approbation de la forêt.
+
+**3. Avertissements sur les rôles locaux**
+L'assistant prévient que le serveur héberge actuellement le serveur DNS et le Catalogue Global. La case **"Proceed with removal"** est cochée pour continuer la procédure.
+
+<img width="1043" height="763" alt="Capture d&#39;écran 2026-01-11 191129" src="https://github.com/user-attachments/assets/505c7265-f8b4-4c32-99f1-9229e245e7e3" />
+
+**4. Options de suppression des partitions**
+Il est demandé de confirmer la suppression de la zone DNS et des partitions d'application spécifiques au domaine enfant.
+
+<img width="1028" height="764" alt="Capture d&#39;écran 2026-01-11 191658" src="https://github.com/user-attachments/assets/47ea8282-fa81-4dd3-8778-9f1f7578b6ca" />
+
+**5. Sécurisation du compte local**
+Puisque le serveur ne sera plus un contrôleur de domaine, un nouveau mot de passe pour l'administrateur local de la machine est défini.
+
+<img width="1030" height="760" alt="Capture d&#39;écran 2026-01-11 191704" src="https://github.com/user-attachments/assets/19ed5126-b201-4ab6-8198-d8fb146d89fd" />
+
+**6. Récapitulatif et déclenchement**
+L'écran de révision confirme que le serveur redeviendra un simple membre du domaine avant la suppression finale du rôle. On clique alors sur **"Demote"**.
+
+<img width="1032" height="759" alt="Capture d&#39;écran 2026-01-11 191736" src="https://github.com/user-attachments/assets/0a704b38-dfcc-4d25-8372-518aa3a7e1d5" />
+
+---
+
+#### **Observation de l'échec final :**
+
+Après une tentative de contact avec la forêt, une erreur critique apparaît : **"An error occurred when demoting the Active Directory domain controller"**.
+
+<img width="1024" height="756" alt="Capture d&#39;écran 2026-01-11 192004" src="https://github.com/user-attachments/assets/326ab9af-2554-433b-bab7-c7617100db95" />
+
+> *L'erreur indique qu'un changement de rôle est en cours ou qu'un redémarrage est nécessaire. En réalité, l'assistant est resté bloqué car il n'a jamais reçu de réponse du Maître de Nommage pour valider le retrait du domaine de l'annuaire de la forêt.*
+
+---
+
+#### **Réponse aux questions :**
+
+* **Que voit-on ?** L'assistant de rétrogradation tourne à vide pendant un long moment avant d'afficher un bandeau rouge d'erreur technique. Le serveur reste dans un état hybride ("limbo") où il n'a pas pu finaliser sa sortie.
+
+* **Pourquoi cela échoue ?** La suppression d'un domaine (ou d'un sous-domaine) est une modification structurelle de la partition de configuration de la forêt. Le **Domain Naming Master** est le seul autorisé à signer cette suppression pour garantir qu'il ne reste aucun orphelin DNS ou de confiance. Sans lui, la forêt "verrouille" sa structure pour éviter toute corruption de l'annuaire global.
 
 ---
 
