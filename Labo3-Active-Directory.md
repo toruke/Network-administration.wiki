@@ -2,7 +2,7 @@
 
 ## 1. Introduction et Objectifs
 <details>
-<summary>Cliquez pour afficher/masquer le contenu</summary>
+<summary>Details</summary>
 L'objectif de ce laboratoire est de déployer un contrôleur de domaine Windows (Active Directory) dans un environnement virtualisé. Cette infrastructure permet de centraliser la gestion des identités (utilisateurs) et des machines du réseau.
 Nous avons mis en place deux machines virtuelles :
 
@@ -14,7 +14,7 @@ Nous avons mis en place deux machines virtuelles :
 
 ## 2. Préparation de l'Environnement (Proxmox)
 <details>
-<summary>Cliquez pour afficher/masquer le contenu</summary>
+<summary>Details</summary>
 Avant d'installer les machines, il était nécessaire de préparer le stockage et le réseau de l'hyperviseur pour accueillir des images lourdes (Windows).
 
 ### 2.1. Gestion du Stockage (Nettoyage ZFS)
@@ -40,7 +40,7 @@ Avant d'installer les machines, il était nécessaire de préparer le stockage e
 
 ## 3. Installation du Serveur (SRV-AD-01)
 <details>
-<summary>Cliquez pour afficher/masquer le contenu</summary>
+<summary>Details</summary>
 ### 3.1. Configuration de la VM
 
 * 
@@ -78,7 +78,7 @@ Un serveur, surtout un contrôleur de domaine, **ne doit jamais changer d'adress
 
 ## 4. Promotion du Contrôleur de Domaine (AD DS)
 <details>
-<summary>Cliquez pour afficher/masquer le contenu</summary>
+<summary>Details</summary>
 ### 4.1. Installation des Rôles
 
 Via le "Server Manager", installation des rôles :
@@ -103,7 +103,7 @@ Via le "Server Manager", installation des rôles :
 
 ## 5. Structuration de l'Annuaire (OU, Users, Groups)
 <details>
-<summary>Cliquez pour afficher/masquer le contenu</summary>
+<summary>Details</summary>
 L'organisation par défaut de Microsoft (conteneurs `Users`, `Computers`) ne permet pas d'appliquer des stratégies de groupe (GPO) efficacement.
 
 ### 5.1. Création des Unités Organisationnelles (OU)
@@ -130,7 +130,7 @@ Nous avons créé une structure propre  :
 
 ## 6. Jonction du Client au Domaine
 <details>
-<summary>Cliquez pour afficher/masquer le contenu</summary>
+<summary>Details</summary>
 ### 6.1. Pré-requis DNS (Point Critique)
 
 Pour que le client trouve le domaine, il doit interroger le bon serveur DNS.
@@ -150,13 +150,14 @@ Pour que le client trouve le domaine, il doit interroger le bon serveur DNS.
 
 ## 7. Gestion par GPO (Group Policy Objects)
 <details>
-<summary>Cliquez pour afficher/masquer le contenu</summary>
+<summary>Details</summary>
 Les GPO permettent d'appliquer des configurations de masse de manière centralisée.
 
 ### 7.1. Configuration NTP (Temps)
 
 * **Objectif :** Le protocole d'authentification Kerberos ne tolère pas plus de 5 minutes de décalage.
 * **GPO :** `Computer Configuration > ... > Windows Time Service`. Le client se synchronise sur le DC (PDC Emulator).
+
 <img width="auto" height="auto" alt="image" src="https://github.com/user-attachments/assets/5413955c-baf7-4748-8472-820a9f04eb4d" />
 <img width="auto" height="auto" alt="image" src="https://github.com/user-attachments/assets/e949b7d0-7916-4e30-93ac-455f1ffc62ae" />
 <img width="auto" height="auto" alt="image" src="https://github.com/user-attachments/assets/48dbb2f7-8a0d-4a49-a97d-186ee195a7a6" />
@@ -199,7 +200,7 @@ Redémarre le client pour être sûr que tout s'applique.
 
 ## 8 Réponses aux Questions Théoriques
 <details>
-<summary>Cliquez pour afficher/masquer le contenu</summary>
+<summary>Details</summary>
 
 Voici les réponses basées sur le fichier `Active Directory.pdf` que tu as fourni, pour compléter ton rapport.
 
@@ -246,7 +247,7 @@ Voici les réponses basées sur le fichier `Active Directory.pdf` que tu as four
 
 ## 9. Troubleshooting (Problèmes rencontrés et Solutions)
 <details>
-<summary>Cliquez pour afficher/masquer le contenu</summary>
+<summary>Details</summary>
 
 Cette section détaille les obstacles techniques rencontrés durant le labo et leur résolution.
 
@@ -292,7 +293,7 @@ Cette section détaille les obstacles techniques rencontrés durant le labo et l
 
 ## 10. Conclusion
 <details>
-<summary>Cliquez pour afficher/masquer le contenu</summary>
+<summary>Details</summary>
 
 Ce laboratoire a permis de valider la chaîne complète de mise en place d'un environnement Microsoft : de la couche physique virtuelle (Proxmox/VirtIO) à la couche logique (DNS/AD) et la gestion (GPO). La séparation des rôles et la structuration hiérarchique (OU) sont des compétences clés acquises pour l'administration système.
 
