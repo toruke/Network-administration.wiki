@@ -234,8 +234,8 @@ On peut vérifier sur notre interface Proxmox VE :
 ​
 
 <img width="auto" height="auto" alt="Pasted image 20251023161338" src="https://github.com/user-attachments/assets/021f666e-e58d-40e4-a34f-df4dad39fbaa" /> </details>
-Créer une VM
-<details> <summary>Cliquez pour afficher/masquer le contenu</summary> <img width="auto" height="auto" alt="Pasted image 20251023162129" src="https://github.com/user-attachments/assets/6febd884-9599-41a7-8845-fffda90b5d0c" />
+### Créer une VM
+<details><summary>Cliquez pour afficher/masquer le contenu</summary> <img width="auto" height="auto" alt="Pasted image 20251023162129" src="https://github.com/user-attachments/assets/6febd884-9599-41a7-8845-fffda90b5d0c" />
 Maintenant, nous allons créer une VM à partir de l'image que nous avons précédemment installée.
 ​
 
@@ -249,9 +249,10 @@ Disk : taille à 8 Go et VirtIO Block comme BUS/Device
 Network : désactiver le firewall et ajouter le même tag VLAN que celui déclaré précédemment dans notre firewall, ici 240, avec le bridge vmnet
 
 Nous avons maintenant une machine Debian qui est lancée.
-​
-</details>
-### Membres du groupe
+​</details>
+
+**### Membres du groupe**
+
 DIALLO Alhssane Sanée (Mumu)
 ARENS Benjamin (Toruke)
 MAYALA-LUNEKO Loyde (loyde07)
