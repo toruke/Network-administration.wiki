@@ -251,7 +251,7 @@ Network : désactiver le firewall et ajouter le même tag VLAN que celui déclar
 Nous avons maintenant une machine Debian qui est lancée.
 ​</details>
 
-**Membres du groupe**
+### Membres du groupe
 
 DIALLO Alhssanesanée (Mumu)
 
