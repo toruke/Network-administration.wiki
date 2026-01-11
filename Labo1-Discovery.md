@@ -1,9 +1,9 @@
-LABO-1
-Schéma de l'infrastructure réseau
+# LABO-1
+## Schéma de l'infrastructure réseau
 <img width="1158" height="879" alt="image" src="https://github.com/user-attachments/assets/82f61a22-6152-4172-b2d9-9b3850fd58ee" />
 ​
 
-Introduction
+### Introduction
 <details> <summary>Cliquez pour afficher/masquer le contenu</summary>
 Afin de commencer ce TP, on va se connecter au site sur le réseau de l'école via cette adresse :
 https://hyp-01.lab.ephec-ti.be/
@@ -60,7 +60,7 @@ Donner l’IP 172.31.80.2GID/24 à l’interface LAN.
 ​
 
 </details>
-Configuration des VLAN
+### Configuration des VLAN
 <details> <summary>Cliquez pour afficher/masquer le contenu</summary>
 On se connecte ensuite à l’adresse RDP donnée :
 
