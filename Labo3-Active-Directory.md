@@ -157,6 +157,14 @@ Les GPO permettent d'appliquer des configurations de masse de manière centralis
 
 * **Objectif :** Le protocole d'authentification Kerberos ne tolère pas plus de 5 minutes de décalage.
 * **GPO :** `Computer Configuration > ... > Windows Time Service`. Le client se synchronise sur le DC (PDC Emulator).
+<img width="auto" height="auto" alt="image" src="https://github.com/user-attachments/assets/5413955c-baf7-4748-8472-820a9f04eb4d" />
+<img width="auto" height="auto" alt="image" src="https://github.com/user-attachments/assets/e949b7d0-7916-4e30-93ac-455f1ffc62ae" />
+<img width="auto" height="auto" alt="image" src="https://github.com/user-attachments/assets/48dbb2f7-8a0d-4a49-a97d-186ee195a7a6" />
+allez dans Policies -> Administrative Templates: .... -> System -> Windows Time Service -> Time Providers 
+<img width="auto" height="auto" alt="image" src="https://github.com/user-attachments/assets/62fbfd00-8be8-425d-8cd4-61b312e34720" />
+double click sur Configure Windows NTP Client
+<img width="auto" height="auto" alt="image" src="https://github.com/user-attachments/assets/c5ac2ef7-f713-4152-986c-0750cdc27afb" />
+
 
 ### 7.2. Politique de Mot de Passe 
 
