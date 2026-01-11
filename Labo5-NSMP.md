@@ -97,7 +97,7 @@ Après avoir tout installé côté serveur, normalement tu passes par l'interfac
 
 Dès qu'on tente la connexion à la base de données, l'assistant nous bloque avec une erreur bien claire : **"Time between this server and the mysql database is off"**.
 
-<img width="479" height="700" alt="Capture d&#39;écran 2025-12-24 215819" src="https://github.com/user-attachments/assets/5e0cc5af-0d5d-436a-bf57-57697c9977b0" />
+<img width="auto" height="auto" alt="Capture d&#39;écran 2025-12-24 215819" src="https://github.com/user-attachments/assets/5e0cc5af-0d5d-436a-bf57-57697c9977b0" />
 
 > Erreur bloquante de synchronisation temporelle entre PHP et MySQL.
 
