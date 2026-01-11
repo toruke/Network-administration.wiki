@@ -60,8 +60,9 @@ Donner l’IP 172.31.80.2GID/24 à l’interface LAN.
 ​
 
 </details>
+
 ### Configuration des VLAN
-<details> <summary>Cliquez pour afficher/masquer le contenu</summary>
+<details><summary>Cliquez pour afficher/masquer le contenu</summary>
 On se connecte ensuite à l’adresse RDP donnée :
 
 193.190.65.82:33895
@@ -249,7 +250,6 @@ Network : désactiver le firewall et ajouter le même tag VLAN que celui déclar
 
 Nous avons maintenant une machine Debian qui est lancée.
 ​
-
 </details>
 ### Membres du groupe
 DIALLO Alhssane Sanée (Mumu)
