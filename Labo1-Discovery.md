@@ -2,10 +2,7 @@
 
 ## Shéma de l'infrastructure Réseau
 
-<img width="1091" height="759" alt="image" src="https://github.com/user-attachments/assets/3e85e9b4-5111-44b0-be59-ff8bb699504e" />
-
-
-
+<img width="1158" height="879" alt="image" src="https://github.com/user-attachments/assets/82f61a22-6152-4172-b2d9-9b3850fd58ee" />
 
 ## introduction
 <details>
