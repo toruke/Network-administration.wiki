@@ -206,7 +206,7 @@ puis on va dans ISO et on clique sur Download from URL.
 On met cette URL :
 **https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-13.1.0-amd64-netinst.iso**
 ​
-### Création d'une VM 
+### Création d'une VM
 
 Ensuite, il faut créer un VLAN :
 On retourne sur notre hyperviseur (dans le RDP), on va dans Network, puis Create > Linux VLAN.
