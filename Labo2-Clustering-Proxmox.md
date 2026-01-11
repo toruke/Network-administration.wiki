@@ -1,4 +1,10 @@
 
+## Shéma Infrastructure Réseau
+
+  
+<img width="1071" height="841" alt="Shema_1-TP_2 drawio" src="https://github.com/user-attachments/assets/22d43392-b7db-4af8-98a3-e76c0b2e30fe" />
+
+
 ## Préinstallation
 
 il faut installer un autre hyperviseur le hyps2402 (adress ip .1gid )
