@@ -1,17 +1,20 @@
 # Rapport de Labo 3 : Déploiement d'une Infrastructure Active Directory
 
 ## 1. Introduction et Objectifs
-
+<details>
+<summary>Cliquez pour afficher/masquer le contenu</summary>
 L'objectif de ce laboratoire est de déployer un contrôleur de domaine Windows (Active Directory) dans un environnement virtualisé. Cette infrastructure permet de centraliser la gestion des identités (utilisateurs) et des machines du réseau.
 Nous avons mis en place deux machines virtuelles :
 
 * **SRV-AD-01 :** Le Contrôleur de Domaine (DC).
 * **WIN-CLT-01 :** Une station de travail membre du domaine.
+</details>
 
 ---
 
 ## 2. Préparation de l'Environnement (Proxmox)
-
+<details>
+<summary>Cliquez pour afficher/masquer le contenu</summary>
 Avant d'installer les machines, il était nécessaire de préparer le stockage et le réseau de l'hyperviseur pour accueillir des images lourdes (Windows).
 
 ### 2.1. Gestion du Stockage (Nettoyage ZFS)
@@ -31,12 +34,13 @@ Avant d'installer les machines, il était nécessaire de préparer le stockage e
 * **Pourquoi ?** Proxmox utilise KVM. Windows ne possède pas nativement les pilotes pour le matériel virtuel performant (VirtIO) utilisé par KVM. Il est impératif d'avoir le CD de pilotes `virtio-win` .
 
 <img width="1851" height="632" alt="image" src="https://github.com/user-attachments/assets/af906c7d-3e10-4502-8362-c5e92dc26b03" />
-
+</details>
 
 ---
 
 ## 3. Installation du Serveur (SRV-AD-01)
-
+<details>
+<summary>Cliquez pour afficher/masquer le contenu</summary>
 ### 3.1. Configuration de la VM
 
 * 
@@ -68,10 +72,13 @@ Un serveur, surtout un contrôleur de domaine, **ne doit jamais changer d'adress
 * **Passerelle :** `10.24.0.254` (pfSense)
 * **DNS :** `127.0.0.1` (Une fois AD installé, le serveur s'interroge lui-même).
 > au début mettre 1.1.1.1 puis une fois l'AD configurer et fonctionnel mettre 127.0.0.1 
+</details>
+
 ---
 
 ## 4. Promotion du Contrôleur de Domaine (AD DS)
-
+<details>
+<summary>Cliquez pour afficher/masquer le contenu</summary>
 ### 4.1. Installation des Rôles
 
 Via le "Server Manager", installation des rôles :
@@ -90,11 +97,13 @@ Via le "Server Manager", installation des rôles :
 * **Niveau fonctionnel :** Windows Server 2025.
 
 <img width="1365" height="539" alt="image" src="https://github.com/user-attachments/assets/58b3a6a6-e723-42d1-b998-913d0ff78c15" />
+</details>
 
 ---
 
 ## 5. Structuration de l'Annuaire (OU, Users, Groups)
-
+<details>
+<summary>Cliquez pour afficher/masquer le contenu</summary>
 L'organisation par défaut de Microsoft (conteneurs `Users`, `Computers`) ne permet pas d'appliquer des stratégies de groupe (GPO) efficacement.
 
 ### 5.1. Création des Unités Organisationnelles (OU)
@@ -115,11 +124,13 @@ Nous avons créé une structure propre  :
 * **Stratégie AGDLP :** Bien que simple ici, nous avons suivi la logique de mettre les Utilisateurs (A) dans un Groupe Global (G).
 
 <img width="1019" height="722" alt="image" src="https://github.com/user-attachments/assets/125fc3a3-5707-4dc9-ae0f-a2239d43d56d" />
+</details>
 
 ---
 
 ## 6. Jonction du Client au Domaine
-
+<details>
+<summary>Cliquez pour afficher/masquer le contenu</summary>
 ### 6.1. Pré-requis DNS (Point Critique)
 
 Pour que le client trouve le domaine, il doit interroger le bon serveur DNS.
@@ -133,11 +144,13 @@ Pour que le client trouve le domaine, il doit interroger le bon serveur DNS.
 
 
 <img width="1140" height="753" alt="image" src="https://github.com/user-attachments/assets/42b2f457-1898-4dfa-b93a-c639b8231e6d" />
+</details>
 
 ---
 
 ## 7. Gestion par GPO (Group Policy Objects)
-
+<details>
+<summary>Cliquez pour afficher/masquer le contenu</summary>
 Les GPO permettent d'appliquer des configurations de masse de manière centralisée.
 
 ### 7.1. Configuration NTP (Temps)
@@ -168,10 +181,13 @@ C'est l'étape la plus importante. Par défaut, seuls les Admins ont le droit au
 Sur ton **Client Windows (WIN-CLT-01)**, ouvre un CMD en admin et tape :
 `gpupdate /force`
 Redémarre le client pour être sûr que tout s'applique.
+</details>
 
 ---
 
-## Réponses aux Questions Théoriques
+## 8 Réponses aux Questions Théoriques
+<details>
+<summary>Cliquez pour afficher/masquer le contenu</summary>
 
 Voici les réponses basées sur le fichier `Active Directory.pdf` que tu as fourni, pour compléter ton rapport.
 
@@ -212,10 +228,13 @@ Voici les réponses basées sur le fichier `Active Directory.pdf` que tu as four
     * **Domaine Local (Domain Local) :** Utilisé pour donner des droits sur une ressource locale. Peut contenir des membres de toute la forêt.
     * **Global :** Utilisé pour regrouper des utilisateurs ayant un rôle similaire dans le même domaine.
     * **Universel :** Peut contenir des membres de toute la forêt et donner des droits partout, mais génère plus de trafic de réplication.
+</details>
 
 ---
 
 ## 9. Troubleshooting (Problèmes rencontrés et Solutions)
+<details>
+<summary>Cliquez pour afficher/masquer le contenu</summary>
 
 Cette section détaille les obstacles techniques rencontrés durant le labo et leur résolution.
 
@@ -255,13 +274,17 @@ Cette section détaille les obstacles techniques rencontrés durant le labo et l
 * **Symptôme :** Message "You do not have sufficient privileges to delete...".
 * **Cause :** Protection par défaut d'Active Directory ("Protect object from accidental deletion").
 * **Solution :** Activer l'affichage "Advanced Features" dans ADUC, aller dans les propriétés de l'OU (onglet Object), et décocher la protection.
+</details>
 
 ---
 
 ## 10. Conclusion
+<details>
+<summary>Cliquez pour afficher/masquer le contenu</summary>
 
 Ce laboratoire a permis de valider la chaîne complète de mise en place d'un environnement Microsoft : de la couche physique virtuelle (Proxmox/VirtIO) à la couche logique (DNS/AD) et la gestion (GPO). La séparation des rôles et la structuration hiérarchique (OU) sont des compétences clés acquises pour l'administration système.
 
+</details>
 
 ----
 
