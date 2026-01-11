@@ -3,7 +3,10 @@
 <img width="1158" height="879" alt="image" src="https://github.com/user-attachments/assets/82f61a22-6152-4172-b2d9-9b3850fd58ee" />
 ​
 
-### Introduction
+## Introduction
+
+---
+
 <details> <summary>Cliquez pour afficher/masquer le contenu</summary>
 Afin de commencer ce TP, on va se connecter au site sur le réseau de l'école via cette adresse :
 https://hyp-01.lab.ephec-ti.be/
@@ -23,7 +26,12 @@ L'adresse MAC se trouve dans l’onglet Hardware :
 ​
 
 <img width="auto" height="auto" alt="Pasted image 20251012130320" src="https://github.com/user-attachments/assets/d440193a-de1e-4545-896f-71cccdb81cf1" /> </details>
+
+
 ### Installation de pfSense
+
+---
+
 <details> <summary>Cliquez pour afficher/masquer le contenu</summary>
 Maintenant, il faut configurer le firewall : on va donc installer pfSense sur la machine fwns2401.
 On va dans la console et on voit cet écran :
@@ -62,6 +70,9 @@ Donner l’IP 172.31.80.2GID/24 à l’interface LAN.
 </details>
 
 ### Configuration des VLAN
+
+---
+
 <details><summary>Cliquez pour afficher/masquer le contenu</summary>
 On se connecte ensuite à l’adresse RDP donnée :
 
@@ -113,7 +124,12 @@ on ajoute une IPv4 dans le subnet 10.24.0.0/24 (par exemple 10.24.0.254/24)
 ​
 
 <img width="auto" height="auto" alt="Pasted image 20251023115610" src="https://github.com/user-attachments/assets/ee312b3e-846e-4faf-8b9e-c18d0e429f53" /> </details>
+
+
 ### Modifier les règles du firewall
+
+---
+
 <details> <summary>Cliquez pour afficher/masquer le contenu</summary>
 Firewall > Rules > OPT2 puis cliquer sur Add :
 ​
@@ -131,7 +147,12 @@ Destination : Any
 Description : Allow all traffic from VMNet
 
 <img width="auto" height="auto" alt="Pasted image 20251111170724" src="https://github.com/user-attachments/assets/b04569ff-baa0-4ca8-ae69-c325de32edef" /> <img width="auto" height="auto" alt="Pasted image 20251023134114" src="https://github.com/user-attachments/assets/d36cb2cc-c433-4f5b-a947-25029cf3063c" /> </details>
+
+
 ### Configuration de DHCP
+
+---
+
 <details> <summary>Cliquez pour afficher/masquer le contenu</summary>
 Services > DHCP Server > OPT2 :
 ​
@@ -146,7 +167,12 @@ sauvegarder et appliquer
 ​
 
 <img width="auto" height="auto" alt="Pasted image 20251111171212" src="https://github.com/user-attachments/assets/824b7c8b-164f-4ca3-88c4-3a2199718cd8" /> </details>
+
+
 ### Réseaux dans Proxmox
+
+---
+
 <details> <summary>Cliquez pour afficher/masquer le contenu</summary>
 Maintenant nous allons sur la machine hyps2401 pour configurer l'hyperviseur.
 Nous installons Proxmox, et la partie la plus importante concerne les adresses IP :
@@ -207,7 +233,6 @@ puis on va dans ISO et on clique sur Download from URL.
 On met cette URL :
 **https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-13.1.0-amd64-netinst.iso**
 ​
-### Création d'une VM
 
 Ensuite, il faut créer un VLAN :
 On retourne sur notre hyperviseur (dans le RDP), on va dans Network, puis Create > Linux VLAN.
@@ -234,7 +259,13 @@ On peut vérifier sur notre interface Proxmox VE :
 ​
 
 <img width="auto" height="auto" alt="Pasted image 20251023161338" src="https://github.com/user-attachments/assets/021f666e-e58d-40e4-a34f-df4dad39fbaa" /> </details>
-### Créer une VM
+
+
+### Création d'une VM
+
+---
+
+
 <details><summary>Cliquez pour afficher/masquer le contenu</summary> <img width="auto" height="auto" alt="Pasted image 20251023162129" src="https://github.com/user-attachments/assets/6febd884-9599-41a7-8845-fffda90b5d0c" />
 Maintenant, nous allons créer une VM à partir de l'image que nous avons précédemment installée.
 ​
@@ -251,7 +282,10 @@ Network : désactiver le firewall et ajouter le même tag VLAN que celui déclar
 Nous avons maintenant une machine Debian qui est lancée.
 ​</details>
 
+
 ### Membres du groupe
+
+---
 
 DIALLO Alhssanesanée (Mumu)
 
