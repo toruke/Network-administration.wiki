@@ -104,8 +104,6 @@ Dès l'ouverture de l'outil, un message d'avertissement apparaît signalant que 
 **1. État initial de l'infrastructure**
 On observe sur l'interface Proxmox que la VM **102 (SRV-AD-01)** est éteinte, tandis que la VM **104 (SRV-AD-CHILD)** est active.
 
-!
-
 **2. Lancement de la rétrogradation et premier blocage**
 Lors du lancement de l'assistant de configuration des services AD DS, le système signale immédiatement qu'aucun autre contrôleur de domaine n'a pu être contacté.
 
