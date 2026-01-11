@@ -23,7 +23,7 @@ L'adresse MAC se trouve dans l’onglet Hardware :
 ​
 
 <img width="auto" height="auto" alt="Pasted image 20251012130320" src="https://github.com/user-attachments/assets/d440193a-de1e-4545-896f-71cccdb81cf1" /> </details>
-Installation de pfSense
+### Installation de pfSense
 <details> <summary>Cliquez pour afficher/masquer le contenu</summary>
 Maintenant, il faut configurer le firewall : on va donc installer pfSense sur la machine fwns2401.
 On va dans la console et on voit cet écran :
@@ -112,7 +112,7 @@ on ajoute une IPv4 dans le subnet 10.24.0.0/24 (par exemple 10.24.0.254/24)
 ​
 
 <img width="auto" height="auto" alt="Pasted image 20251023115610" src="https://github.com/user-attachments/assets/ee312b3e-846e-4faf-8b9e-c18d0e429f53" /> </details>
-Modifier les règles du firewall
+### Modifier les règles du firewall
 <details> <summary>Cliquez pour afficher/masquer le contenu</summary>
 Firewall > Rules > OPT2 puis cliquer sur Add :
 ​
@@ -130,7 +130,7 @@ Destination : Any
 Description : Allow all traffic from VMNet
 
 <img width="auto" height="auto" alt="Pasted image 20251111170724" src="https://github.com/user-attachments/assets/b04569ff-baa0-4ca8-ae69-c325de32edef" /> <img width="auto" height="auto" alt="Pasted image 20251023134114" src="https://github.com/user-attachments/assets/d36cb2cc-c433-4f5b-a947-25029cf3063c" /> </details>
-Configuration de DHCP
+### Configuration de DHCP
 <details> <summary>Cliquez pour afficher/masquer le contenu</summary>
 Services > DHCP Server > OPT2 :
 ​
@@ -145,7 +145,7 @@ sauvegarder et appliquer
 ​
 
 <img width="auto" height="auto" alt="Pasted image 20251111171212" src="https://github.com/user-attachments/assets/824b7c8b-164f-4ca3-88c4-3a2199718cd8" /> </details>
-Réseaux dans Proxmox
+### Réseaux dans Proxmox
 <details> <summary>Cliquez pour afficher/masquer le contenu</summary>
 Maintenant nous allons sur la machine hyps2401 pour configurer l'hyperviseur.
 Nous installons Proxmox, et la partie la plus importante concerne les adresses IP :
@@ -206,6 +206,7 @@ puis on va dans ISO et on clique sur Download from URL.
 On met cette URL :
 **https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-13.1.0-amd64-netinst.iso**
 ​
+### Création d'une VM 
 
 Ensuite, il faut créer un VLAN :
 On retourne sur notre hyperviseur (dans le RDP), on va dans Network, puis Create > Linux VLAN.
@@ -250,7 +251,7 @@ Nous avons maintenant une machine Debian qui est lancée.
 ​
 
 </details>
-Membres du groupe
+### Membres du groupe
 DIALLO Alhssane Sanée (Mumu)
 ARENS Benjamin (Toruke)
 MAYALA-LUNEKO Loyde (loyde07)
