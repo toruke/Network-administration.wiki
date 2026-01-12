@@ -1,6 +1,6 @@
 ## Schéma Infrastructure Réseau
 
-<img width="1071" height="841" alt="Shema_1-TP_2 drawio" src="https://github.com/user-attachments/assets/22d43392-b7db-4af8-98a3-e76c0b2e30fe" />
+![Shema_1-TP_2 drawio](https://github.com/user-attachments/assets/f4364816-a3ff-4322-99aa-52210cc294f1)
 
 ## Préinstallation
 
