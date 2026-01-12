@@ -1,5 +1,9 @@
 # Rapport Labo 4 : Active Directory & Rôles FSMO
 
+## Shéma Infrastructure Réseau
+
+![Shema_1-TP_4 drawio](https://github.com/user-attachments/assets/b2ada12c-19a5-45d2-8ffb-c931104f26da)
+
 ## 1. Introduction et Architecture
 
 ### Objectif
