@@ -1,8 +1,9 @@
 # LABO-1
-## Schéma de l'infrastructure réseau
-<img width="1158" height="879" alt="image" src="https://github.com/user-attachments/assets/82f61a22-6152-4172-b2d9-9b3850fd58ee" />
-​
+## Schéma de l'Infrastructure Réseau
 
+![Shema_1-TP_1 drawio](https://github.com/user-attachments/assets/1a4b750e-334e-4eee-ae9a-3310448d6364)
+
+​
 ## Introduction
 
 ---
