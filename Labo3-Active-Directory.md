@@ -2,7 +2,7 @@
 
 ## Shéma Infrastructure Réseau 
 
-<img width="1071" height="831" alt="Shema_1-TP_3 drawio" src="https://github.com/user-attachments/assets/e2825336-50ec-440b-b15f-fd748c8b5ac7" />
+![Shema_1-TP_3 drawio](https://github.com/user-attachments/assets/2bfb0cab-4895-4e2f-b3b0-1a22c7e7d0f0)
 
 ## 1. Introduction et Objectifs
 <details>
