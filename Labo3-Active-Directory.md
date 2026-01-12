@@ -83,15 +83,13 @@ Un serveur, surtout un contrôleur de domaine, **ne doit jamais changer d'adress
 ## 4. Promotion du Contrôleur de Domaine (AD DS)
 <details>
 <summary>Details</summary>
+
 ### 4.1. Installation des Rôles
 
 Via le "Server Manager", installation des rôles :
 
 * **Active Directory Domain Services (AD DS) :** Le cœur du système.
-* 
-**DNS :** Indispensable, car AD repose entièrement sur les noms de domaine.
-
-
+* **DNS :** Indispensable, car AD repose entièrement sur les noms de domaine.
 * **DHCP :** Pour distribuer des IP aux futurs clients.
 
 ### 4.2. Promotion (DCPromo)
