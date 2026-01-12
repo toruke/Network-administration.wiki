@@ -1,5 +1,9 @@
 # 1. Mise en place de l'infrastructure de base
 
+## Shéma Infrastructure Réseau
+
+![Shema_1-TP_5 drawio](https://github.com/user-attachments/assets/60760615-dc17-4a40-a90e-e0fc598bb8f7)
+
 ## Contexte et choix initiaux
 
 Pour ce lab, on a déployé LibreNMS sur une VM Proxmox. Le choix de la distribution s'est porté sur **Ubuntu Server 24.04 LTS** - c'est compatible avec les consignes, stable, et bien documenté par l'équipe LibreNMS.
