@@ -1,3 +1,42 @@
+# Introduction
+
+## Cluster
+A cluster is a group of multiple hypervisors connected to each other to function as a single
+entity. This allows
+
+ • Load balancing: VMs can be distributed across multiple hypervisors to optimize
+resource utilization.
+ • High availability: If a hypervisor fails, VMs can be automatically migrated to another
+hypervisor in the cluster.
+ • Scalability: It's easy to add or remove hypervisors from the cluster as needed.
+ • Centralized management: A hypervisor cluster is typically managed by centralized
+
+management software1, which allows for oversight and control of all hypervisors and
+VMs.
+
+## ZFS and LVM
+To manage the storage space offered by the disks, proxmox offers several technologies, two of
+which will be discussed in this laboratory
+
+### ZFS
+ZFS is a file system combined with a logical volume manager. It allows you to configure a
+storage space that can be used by proxmox to store virtual disks while offering the possibility of
+distributing this storage space over several disks using RAID technologies.
+ZFS also offers other more advanced features
+
+ • Error correction
+ • Snapshot
+ • Deduplication
+ • Data compression
+
+### LVM
+LVM (Logical Volume Manager) is a Linux partition management tool that offers more flexibility
+than traditional tools.
+
+It allows you to configure a storage space that can be used by proxmox to store virtual disks.
+It is known to be easier to use and lighter than ZFS, but it offers fewer advanced features since
+it only natively offers snapshot management.
+
 ## Schéma Infrastructure Réseau
 
 ![Shema_1-TP_2 drawio](https://github.com/user-attachments/assets/f4364816-a3ff-4322-99aa-52210cc294f1)
