@@ -4,12 +4,12 @@
 A cluster is a group of multiple hypervisors connected to each other to function as a single
 entity. This allows
 
- • Load balancing: VMs can be distributed across multiple hypervisors to optimize
+ * Load balancing: VMs can be distributed across multiple hypervisors to optimize
 resource utilization.
- • High availability: If a hypervisor fails, VMs can be automatically migrated to another
+ * High availability: If a hypervisor fails, VMs can be automatically migrated to another
 hypervisor in the cluster.
- • Scalability: It's easy to add or remove hypervisors from the cluster as needed.
- • Centralized management: A hypervisor cluster is typically managed by centralized
+ * Scalability: It's easy to add or remove hypervisors from the cluster as needed.
+ * Centralized management: A hypervisor cluster is typically managed by centralized
 
 management software1, which allows for oversight and control of all hypervisors and
 VMs.
@@ -24,10 +24,10 @@ storage space that can be used by proxmox to store virtual disks while offering 
 distributing this storage space over several disks using RAID technologies.
 ZFS also offers other more advanced features
 
- • Error correction
- • Snapshot
- • Deduplication
- • Data compression
+ * Error correction
+ * Snapshot
+ * Deduplication
+ * Data compression
 
 ### LVM
 LVM (Logical Volume Manager) is a Linux partition management tool that offers more flexibility
